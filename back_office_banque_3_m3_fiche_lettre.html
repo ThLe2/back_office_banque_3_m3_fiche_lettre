@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les codes de la lettre — Back office banque 3</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.enc.okb{background:#F1F8F3;border-left-color:var(--ok)}.enc.okb .t{color:var(--ok)}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div,.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.5px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.tri .h,.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left;vertical-align:top}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+td.n{text-align:right;white-space:nowrap}
+b,strong{color:var(--vert)}
+button{font-family:inherit}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--prune);color:#fff;border:0;border-radius:8px;padding:11px 20px;font-weight:700;font-size:15px;cursor:pointer}
+.btn:hover{background:var(--prune-fonce)}
+.btn.sec{background:#fff;color:var(--prune);border:2px solid var(--prune)}
+.btn:disabled{background:#B9A9B4;cursor:default}
+.btn.valide{background:var(--ok)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
+.score{font-weight:800;color:var(--prune-fonce);font-size:17px}
+.fige{pointer-events:none}
+.mail{background:#fff;border:1px solid var(--filet);border-radius:8px;font-size:14.8px;margin:12px 0}
+.mail .tete{background:var(--prune-clair);padding:8px 14px;border-radius:8px 8px 0 0;font-size:13.5px;color:var(--prune-fonce)}
+.mail .corps{padding:12px 16px}
+textarea{width:100%;min-height:90px;font-family:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--filet);border-radius:8px}
+textarea:disabled{background:#F7F2F5}
+.modele{display:none}
+.modele.vu{display:block}
+.coche label{display:block;padding:4px 0;cursor:pointer}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:640px){.duo,.tri{grid-template-columns:1fr}h1{font-size:22px}}
+.lettre-v{background:#fff;border:1px solid var(--filet);border-radius:6px;padding:28px 34px;font-family:Arial,sans-serif;font-size:14.5px;line-height:1.5;box-shadow:0 6px 18px rgba(94,19,73,.08)}
+.lettre-v .bl{display:block;width:fit-content;max-width:100%;margin:0 0 12px;padding:4px 8px;border:2px dashed transparent;border-radius:6px;cursor:pointer;text-align:left;font:inherit;background:none}
+.lettre-v .bl.droite{margin-left:50%}.lettre-v .bl:hover,.lettre-v .bl:focus{border-color:var(--accent);background:#FBF7E8;outline:none}.lettre-v .bl.vu{border-color:#C9DDB8}
+.lettre-v .bl.actif{border-color:var(--prune);background:#F4E6EE}
+#panneau-b{position:sticky;top:10px;background:var(--prune-fonce);color:#fff;border-radius:12px;padding:16px 18px;min-height:120px}
+#panneau-b h3{margin:0 0 8px;color:#F7EBC8;font-family:Georgia,serif}.grille-l{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;align-items:stretch}
+.compteur-b{font-size:13px;color:var(--gris-moyen);margin:8px 0 0}.regles li{margin:3px 0}
+@media(max-width:760px){.grille-l{grid-template-columns:1fr}.lettre-v .bl.droite{margin-left:30%}}</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">Back office banque 3 <span>/</span> Module 3</div><h1>Les codes de la lettre</h1><p class="sous">Fiche cliquable : chaque bloc à sa place</p>
+</div></header>
+<div class="wrap">
+<div class="carte"><p>Cliquez sur chaque bloc de la lettre pour découvrir sa règle. Douze blocs à explorer : le compteur vous indique où vous en êtes.</p></div>
+<div class="grille-l"><div class="lettre-v"><button type="button" class="bl gauche" data-k="exp">Banque Delvaux — Service client<br>21 rue Nationale, 59000 Lille<br>03 20 00 00 00 · www.banquedelvaux.fr</button><button type="button" class="bl droite" data-k="dest">Madame Sophie Martin<br>12 rue Barthélémy-Delespaul<br>59000 Lille</button><button type="button" class="bl droite" data-k="date">Lille, le 8 décembre</button><button type="button" class="bl gauche" data-k="ref">Réf. : compte se terminant par 0580</button><button type="button" class="bl gauche" data-k="obj"><b>Objet : Duplicata de votre relevé de juillet</b></button><button type="button" class="bl gauche" data-k="pj">PJ : duplicata</button><button type="button" class="bl gauche" data-k="appel">Madame,</button><button type="button" class="bl gauche" data-k="ctx">Vous nous avez demandé le duplicata de votre relevé de compte de juillet.</button><button type="button" class="bl gauche" data-k="info">Vous le trouverez joint à cette lettre. Vos prochains relevés vous parviendront comme d’habitude.</button><button type="button" class="bl gauche" data-k="conge">Nous restons à votre disposition pour toute information complémentaire.</button><button type="button" class="bl gauche" data-k="pol">Veuillez agréer, Madame, nos salutations distinguées.</button><button type="button" class="bl droite" data-k="sig">Julie Martin<br>Conseillère Banque Delvaux</button></div>
+<div><div id="panneau-b"><h3>Cliquez sur un bloc</h3><p>Sa règle s’affiche ici.</p></div><p class="compteur-b" id="cpt">0 bloc exploré sur 12</p></div></div>
+<h2><span class="num">·</span>Les règles d’écriture</h2>
+<div class="carte"><ul class="regles"><li>Une lettre : une page au maximum, plus détaillée qu’un e-mail (au-delà de 15 lignes).</li>
+<li>Une police sans empattements (Arial, Calibri, Verdana, Tahoma) ; le gras avec parcimonie.</li>
+<li>Un paragraphe par idée, 6 lignes au plus ; un saut de ligne à chaque changement d’idée.</li>
+<li>À bannir : un texte tout en majuscules, les couleurs, le soulignement.</li>
+<li>Comme dans l’e-mail : voix active, phrases affirmatives, phrases allégées, vocabulaire précis, mots positifs et courts.</li></ul></div>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</div>
+<script>var B = {"exp": ["Le bloc expéditeur", "Il contient les coordonnées postales, le numéro de téléphone et le site internet de l’entreprise. Il est situé à gauche."], "dest": ["Le bloc destinataire", "Il contient uniquement les coordonnées postales du destinataire, sans numéro de téléphone. Il est situé à droite (tabulation à 10,5 cm)."], "date": ["Le lieu et la date", "Le lieu est toujours celui du bloc expéditeur. À droite, à la même tabulation que le destinataire."], "ref": ["Les références", "Elles sont situées à gauche : numéro de client, de dossier, de contrat…"], "obj": ["L’objet", "Court, précis et personnalisé : 5 à 7 mots au plus. Exemples : « Dossier 47659 : réclamation », « Votre commande n° 1346 du 5 janvier »."], "pj": ["Les pièces jointes", "Indiquées sous l’objet, à gauche, et mentionnées dans le corps : « Vous trouverez ci-joint… »."], "appel": ["La formule d’appel", "Pas d’abréviation, jamais « Bonjour » dans une lettre, toujours suivie d’une virgule : Madame, Monsieur, Madame Dupont, Cher client, chère cliente, Madame, Monsieur,…"], "ctx": ["Le contexte", "C’est l’historique de l’échange entre l’expéditeur et le destinataire. Il est précis."], "info": ["Les informations", "Elles répondent précisément au destinataire : explications et solutions."], "conge": ["La prise de congé", "Elle clôt le courrier : vous vous montrez disponible et convivial."], "pol": ["La formule de politesse", "Toujours rédigée, elle reprend la formule d’appel du départ : « Madame, … Veuillez agréer, Madame, … »."], "sig": ["Le bloc signature", "À droite, sur deux lignes, sans ponctuation : prénom et nom, puis fonction et entreprise."]};
+var vus={};document.querySelectorAll('.bl').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('.bl').forEach(function(x){x.classList.remove('actif')});b.classList.add('actif','vu');var d=B[b.getAttribute('data-k')];
+ document.getElementById('panneau-b').innerHTML='<h3>'+d[0]+'</h3><p>'+d[1]+'</p>';vus[b.getAttribute('data-k')]=1;
+ var n=Object.keys(vus).length,t=Object.keys(B).length;document.getElementById('cpt').textContent=n+' bloc'+(n>1?'s':'')+' exploré'+(n>1?'s':'')+' sur '+t+(n===t?' — bravo, vous connaissez la lettre !':'');});});</script>
+</body></html>
